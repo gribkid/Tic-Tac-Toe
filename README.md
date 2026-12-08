@@ -22,6 +22,24 @@
 
 ---
 
+> [!NOTE]
+> ## Хранение данных
+>
+> При первом запуске игра автоматически создаёт папку `TTT_AI` и файл `tictactoe_results.txt`. В этом файле хранится статистика игры.
+>
+> Расположение:
+> 
+> - **Windows:**
+> `C:\Users\<имя_пользователя>\AppData\Local\TTT_AI\tictactoe_results.txt`
+>
+> - **macOS:**
+>  `/Users/<имя_пользователя>/Library/Application Support/TTT_AI/tictactoe_results.txt`
+>
+> - **Linux:**
+>  `/home/<имя_пользователя>/.local/share/TTT_AI/tictactoe_results.txt`
+
+---
+
 ```yaml
  +-----------------------------------------------------------------------------------+    
  |  ______                   ______                        ______                    |
