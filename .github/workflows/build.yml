@@ -15,8 +15,6 @@ jobs:
             name: Windows
           - os: macos-latest
             name: macOS
-          - os: ubuntu-latest
-            name: Linux
 
     runs-on: ${{ matrix.os }}
 
@@ -32,18 +30,40 @@ jobs:
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install pyinstaller
+          pip install pyinstaller pillow
           pip install -r requirements.txt
         shell: bash
 
       - name: Build application
         run: |
-          if [ "$RUNNER_OS" = "macOS" ]; then
-            pyinstaller --noconfirm --clean --windowed --name TTT_AI TTT_AI.py
-          elif [ "$RUNNER_OS" = "Windows" ]; then
-            pyinstaller --noconfirm --clean --onefile --windowed --name TTT_AI TTT_AI.py
-          else
-            pyinstaller --noconfirm --clean --onefile --name TTT_AI TTT_AI.py
+          if [ "$RUNNER_OS" = "Windows" ]; then
+
+            # Создаём ICO для Windows
+            python -c "from PIL import Image; img=Image.open('icons/icon.png').convert('RGBA'); img.save('icons/icon.ico', format='ICO', sizes=[(16,16),(32,32),(48,48),(64,64),(128,128),(256,256)])"
+
+            pyinstaller --noconfirm --clean --onefile --windowed \
+              --icon=icons/icon.ico --name TTT_AI TTT_AI.py
+
+          elif [ "$RUNNER_OS" = "macOS" ]; then
+
+            # Создаём ICNS для macOS
+            mkdir -p icons/icon.iconset
+
+            sips -z 16 16 icons/icon.png --out icons/icon.iconset/icon_16x16.png
+            sips -z 32 32 icons/icon.png --out icons/icon.iconset/icon_16x16@2x.png
+            sips -z 32 32 icons/icon.png --out icons/icon.iconset/icon_32x32.png
+            sips -z 64 64 icons/icon.png --out icons/icon.iconset/icon_32x32@2x.png
+            sips -z 128 128 icons/icon.png --out icons/icon.iconset/icon_128x128.png
+            sips -z 256 256 icons/icon.png --out icons/icon.iconset/icon_128x128@2x.png
+            sips -z 256 256 icons/icon.png --out icons/icon.iconset/icon_256x256.png
+            sips -z 512 512 icons/icon.png --out icons/icon.iconset/icon_256x256@2x.png
+            sips -z 512 512 icons/icon.png --out icons/icon.iconset/icon_512x512.png
+            sips -z 1024 1024 icons/icon.png --out icons/icon.iconset/icon_512x512@2x.png
+
+            iconutil -c icns icons/icon.iconset -o icons/icon.icns
+
+            pyinstaller --noconfirm --clean --windowed \
+              --icon=icons/icon.icns --name TTT_AI TTT_AI.py
           fi
         shell: bash
 
