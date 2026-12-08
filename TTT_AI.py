@@ -2,7 +2,9 @@ import tkinter as tk
 from customtkinter import CTkButton, CTkLabel
 from buttons_ttt import *
 from logic_game import *
+from intrsfl import *
 
+init_tttresults_file() 
 
 root = tk.Tk()
 root.title("Tic tac toe AI")
