@@ -40,6 +40,13 @@
 
 ---
 
+## Быстрое скачивание
+
+* **[Скачать для macOS (.zip)](https://github.com/gribkid/Tic-Tac-Toe/releases/download/v1.0.0/TTT_AI-macOS.zip)**
+* **[Скачать для Windows (.zip)](https://github.com/gribkid/Tic-Tac-Toe/releases/download/v1.0.0/TTT_AI-Windows.1.zip)**
+
+---
+
 ```yaml
  +-----------------------------------------------------------------------------------+    
  |  ______                   ______                        ______                    |
