@@ -220,15 +220,19 @@ def minimax(board,state,VH_max,height):
      med_height = 3 # cебя и игрока ( регулирует сложность для медиума - увеличит глубину захода )
      best_coords = []
 
-     if grade != None:
-        return grade
+     if grade is not None:
+        if grade == 1:
+            return 10 - height   # чем быстрее победа, тем выше оценка
+        elif grade == -1:
+            return -10 + height  # чем позже проигрыш, тем лучше защита
+        return 0
 
      if state["lvl"]  == 'medium':
         if height >= med_height: # остановка глубины для медиум
             return 0  
         
      if VH_max == 1:
-        best = -2 # сохранил бы хоть что-то при плохом исходе (-1 > -2)
+        best = -100 # сохранил бы хоть что-то при плохом исходе (-1 > -2)
         for i in range(len(board)):
             for j in range(len(board[0])):
                 if board[i][j] == '':
@@ -249,7 +253,7 @@ def minimax(board,state,VH_max,height):
         return best
      
      else:  
-        best = 2
+        best = 100
         for i in range(len(board)):
              for j in range(len(board[0])):
                 if board[i][j] == '':
@@ -287,6 +291,12 @@ def ai_move(state, all_button, label_move, board, cnt_hm_win, cnt_ai_win):
         win_line += [all_button[0][2],all_button[1][1],all_button[2][0]]
         win_marker = board[0][2]
 
+
+     n = 0
+     for i in range(len(board)):
+         for j in range(len(board[0])):
+            if board[i][j] == "":
+                n += 1
      if win_line:
         
         for i in range(len(board)):
@@ -320,13 +330,8 @@ def ai_move(state, all_button, label_move, board, cnt_hm_win, cnt_ai_win):
                         cnt_ai_win.configure(text=str(state["caw"]))
                         cnt_hm_win.configure(text=str(state["chw"]))
 
-     n = 0
-     for i in range(len(board)):
-         for j in range(len(board[0])):
-            if board[i][j] == "":
-                n += 1
 
-     if n == 0: 
+     elif n == 0: 
         label_move.configure(text="Ничья")
         state["AH_move"] += 1
 

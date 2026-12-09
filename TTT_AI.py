@@ -3,7 +3,6 @@ from customtkinter import CTkButton, CTkLabel
 from buttons_ttt import *
 from logic_game import *
 
-
 root = tk.Tk()
 root.title("Tic tac toe AI")
 root.geometry("400x540")
