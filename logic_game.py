@@ -3,10 +3,15 @@ import customtkinter as ctk
 import random 
 
 marker = 'X' # маркер для 2 игроков
+hod_ai = False
     
 def confBTNxy(row,col,state,all_button,label_move,board,cnt_hm_win,cnt_ai_win,RL, start_button):
     """Отображение маркера на кнопке"""
-    global marker
+    global marker, hod_ai
+
+    if hod_ai == True: # чтоб не перебиватб ход пк
+        return
+    
     if state["mode"] == 1:
 
         if board[row][col] != '':
@@ -145,12 +150,18 @@ def confBTNxy(row,col,state,all_button,label_move,board,cnt_hm_win,cnt_ai_win,RL
                     f.write(f"AH_move-{state['AH_move']}\n")
 
         state["move_now"] += 1
+        hod_ai = True
         label_move.configure(text="Ход компьютера")
         label_move.after(650, lambda: ai_move(state, all_button, label_move, board, cnt_hm_win, cnt_ai_win))
 
 
 def lvl(s,lvlMed,lvlHard,state,start_button,label_move):
     """Выбор сложности"""
+
+    if state["mode"] == 1:
+         label_move.configure(text="Выбран режим на двоих")
+         return
+    
     label_move.configure(text="Ожидание игры")
     state["lvl"] = s
     start_button.configure(state='normal',text="Перезапуск")
@@ -166,6 +177,11 @@ i = False
 def plr2(lvlHard,lvlMed,O,X,start_button,state,player2,clear_ttt,choice_XO,all_button,label_move):
      """Режим для двух игроков"""
      global i, marker
+
+     lvlMed.configure(text_color="#965D6E")
+     lvlHard.configure(text_color="#965D6E")
+     state['lvl'] = ""
+    
      label_move.configure(text=f"текущий ход - {marker} -")
      i = not i
      if i:
@@ -266,6 +282,9 @@ def minimax(board,state,VH_max,height):
 
 
 def ai_move(state, all_button, label_move, board, cnt_hm_win, cnt_ai_win):
+     global hod_ai
+     hod_ai = False
+     
      row, col = minimax(board,state,1,0)
      board[row][col] = state["AI_XO"]
      all_button[row][col].configure(text=state["AI_XO"], command='')

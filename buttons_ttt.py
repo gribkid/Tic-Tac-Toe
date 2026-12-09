@@ -2,12 +2,14 @@ import tkinter as tk
 import customtkinter as ctk
 from logic_game import *
 
-def switch_screen(wiget1,wiget2,root):
+def switch_screen(wiget1,wiget2,root,state,lvlMed,lvlHard):
     """Смена окон"""
     for i in wiget1:
         i.grid_remove()
 
     for j in wiget2:
+        if state["mode"] == 1 and (j == lvlMed or j == lvlHard):
+            continue
         j.grid()
     root.update_idletasks()
 

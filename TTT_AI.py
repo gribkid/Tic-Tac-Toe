@@ -37,7 +37,7 @@ for row in range(3):
 # - - - - - - - - - - - - - - Ф кнопки - - - - - - - - - - - - - -
 
 start_button = CTkButton(root,state="disabled",command=lambda: clear_ttt(), text="-----", width=120, height=35,corner_radius=4,font=("jura",18,"bold"),text_color="#965D6E",fg_color="#383336",hover_color="#59464D",border_color="#59464D",border_width=1)
-stata_button = CTkButton(root,command=lambda: switch_screen(main_wigets,stata_wigets,root), text="Стата", width=120, height=35,corner_radius=4,font=("jura",18,"bold"),text_color="#965D6E",fg_color="#383336",hover_color="#59464D",border_color="#59464D",border_width=1)
+stata_button = CTkButton(root,command=lambda: switch_screen(main_wigets,stata_wigets,root,state,lvlMed,lvlHard), text="Стата", width=120, height=35,corner_radius=4,font=("jura",18,"bold"),text_color="#965D6E",fg_color="#383336",hover_color="#59464D",border_color="#59464D",border_width=1)
 start_button.grid(row=2,column=1,padx=(10,170),pady=(0,25))
 stata_button.grid(row=2,column=1,padx=(170,10),pady=(0,25))
 
@@ -73,7 +73,7 @@ main_wigets = [main_frame,label_move,start_button,stata_button,X,O,lvlMed,lvlHar
 
 # - - - - - - - - - - - - - - - - - - - - - - Stata - - - - - - - - - - - - - - - - - - - - - -
 
-back_button = CTkButton(root,text="Назад",command=lambda: switch_screen(stata_wigets,main_wigets,root), width=120, height=35,corner_radius=4,font=("jura",18,"bold"),text_color="#965D6E",fg_color="#383336",hover_color="#59464D",border_color="#59464D",border_width=1)
+back_button = CTkButton(root,text="Назад",command=lambda: switch_screen(stata_wigets,main_wigets,root,state,lvlMed,lvlHard), width=120, height=35,corner_radius=4,font=("jura",18,"bold"),text_color="#965D6E",fg_color="#383336",hover_color="#59464D",border_color="#59464D",border_width=1)
 back_button.grid(row=2,column=1,padx=0,pady=(0,25))
 back_button.grid_remove()
 
@@ -91,14 +91,14 @@ label_stat = tk.Label(text="Статистика",font=("jura",15,"bold"),bg="#2
 label_stat.grid(row=0,column=1,pady=(30,0))
 label_stat.grid_remove()
 
-ai_win = tk.Label(stata_frame,text="Победы компьютера: ",font=("jura",16,"bold"),bg="#2F2C2C",fg="#685359")
+ai_win = tk.Label(stata_frame,text="Победы компьютера: ",font=("jura",20,"bold"),bg="#2F2C2C",fg="#685359")
 ai_win.grid(row=0,column=0,pady=30)
 
 cnt_ai_win = CTkLabel(stata_frame, text='', font=("jura", 35, "bold"), fg_color="#685359", border_color="#F3C1D0",border_width=3,width=180,height=70,corner_radius=6)
 cnt_ai_win.grid(row=1,column=0,pady=(0,20))
 
 
-hm_win = tk.Label(stata_frame,text="Ваши победы: ",font=("jura",16,"bold"),bg="#2F2C2C",fg="#685359")
+hm_win = tk.Label(stata_frame,text="Ваши победы: ",font=("jura",20,"bold"),bg="#2F2C2C",fg="#685359")
 hm_win.grid(row=2,column=0,pady=(20,30))
 cnt_hm_win = CTkLabel(stata_frame, text='', font=("jura", 35, "bold"), fg_color="#685359", border_color="#F3C1D0",border_width=3,width=180,height=70,corner_radius=6)
 cnt_hm_win.grid(row=3,column=0,pady=(0,30))
