@@ -34,7 +34,7 @@ for row in range(3):
 # - - - - - - - - - - - - - - Ф кнопки - - - - - - - - - - - - - -
 
 start_button = CTkButton(root,state="disabled",command=lambda: clear_ttt(), text="-----", width=120, height=35,corner_radius=4,font=("jura",18,"bold"),text_color="#965D6E",fg_color="#383336",hover_color="#59464D",border_color="#59464D",border_width=1)
-stata_button = CTkButton(root,command=lambda: switch_screen(main_wigets,stata_wigets,root), text="Стата", width=120, height=35,corner_radius=4,font=("jura",18,"bold"),text_color="#965D6E",fg_color="#383336",hover_color="#59464D",border_color="#59464D",border_width=1)
+stata_button = CTkButton(root,command=lambda: switch_screen(main_wigets,stata_wigets,root,state,lvlMed,lvlHard), text="Стата", width=120, height=35,corner_radius=4,font=("jura",18,"bold"),text_color="#965D6E",fg_color="#383336",hover_color="#59464D",border_color="#59464D",border_width=1)
 start_button.grid(row=2,column=1,padx=(10,170),pady=(0,25))
 stata_button.grid(row=2,column=1,padx=(170,10),pady=(0,25))
 
@@ -70,7 +70,7 @@ main_wigets = [main_frame,label_move,start_button,stata_button,X,O,lvlMed,lvlHar
 
 # - - - - - - - - - - - - - - - - - - - - - - Stata - - - - - - - - - - - - - - - - - - - - - -
 
-back_button = CTkButton(root,text="Назад",command=lambda: switch_screen(stata_wigets,main_wigets,root), width=120, height=35,corner_radius=4,font=("jura",18,"bold"),text_color="#965D6E",fg_color="#383336",hover_color="#59464D",border_color="#59464D",border_width=1)
+back_button = CTkButton(root,text="Назад",command=lambda: switch_screen(stata_wigets,main_wigets,root,state,lvlMed,lvlHard), width=120, height=35,corner_radius=4,font=("jura",18,"bold"),text_color="#965D6E",fg_color="#383336",hover_color="#59464D",border_color="#59464D",border_width=1)
 back_button.grid(row=2,column=1,padx=0,pady=(0,25))
 back_button.grid_remove()
 
