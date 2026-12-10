@@ -91,14 +91,14 @@ label_stat = tk.Label(text="Статистика",font=("jura",15,"bold"),bg="#2
 label_stat.grid(row=0,column=1,pady=(30,0))
 label_stat.grid_remove()
 
-ai_win = tk.Label(stata_frame,text="Победы компьютера: ",font=("jura",20,"bold"),bg="#2F2C2C",fg="#685359")
+ai_win = tk.Label(stata_frame,text="Победы компьютера: ",font=("jura",16,"bold"),bg="#2F2C2C",fg="#685359")
 ai_win.grid(row=0,column=0,pady=30)
 
 cnt_ai_win = CTkLabel(stata_frame, text='', font=("jura", 35, "bold"), fg_color="#685359", border_color="#F3C1D0",border_width=3,width=180,height=70,corner_radius=6)
 cnt_ai_win.grid(row=1,column=0,pady=(0,20))
 
 
-hm_win = tk.Label(stata_frame,text="Ваши победы: ",font=("jura",20,"bold"),bg="#2F2C2C",fg="#685359")
+hm_win = tk.Label(stata_frame,text="Ваши победы: ",font=("jura",16,"bold"),bg="#2F2C2C",fg="#685359")
 hm_win.grid(row=2,column=0,pady=(20,30))
 cnt_hm_win = CTkLabel(stata_frame, text='', font=("jura", 35, "bold"), fg_color="#685359", border_color="#F3C1D0",border_width=3,width=180,height=70,corner_radius=6)
 cnt_hm_win.grid(row=3,column=0,pady=(0,30))
